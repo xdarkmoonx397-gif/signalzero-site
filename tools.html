@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Toolkit — SignalZero Studio</title>
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/app-icon.png" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/app-icon.png" alt="SignalZero Studio Icon" />
+        <span>SignalZero Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="./index.html">Home</a>
+        <a class="active" href="./tools.html">Creator Tools</a>
+        <a href="./docs.html">API &amp; Docs</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <span class="badge">Live Client-Side Utilities</span>
+      <h1 style="margin-top:12px">SignalZero Creator Toolkit</h1>
+      <p class="lead">
+        Pre-flight web utilities used alongside the SignalZero desktop client to verify 9:16 mobile safe zones,
+        format TikTok / YouTube Shorts / Instagram Reels metadata, and estimate MP4 upload compliance.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Vertical 9:16 Safe-Zone Previewer</h2>
+          <label class="field">Top Hook Banner
+            <input id="tkHook" type="text" value="THE HIDDEN AI SHIFT" maxlength="44" />
+          </label>
+          <label class="field">Subtitle Line (Safe-Zone Preview)
+            <input id="tkSub" type="text" value="Everything changed in 48 hours." maxlength="80" />
+          </label>
+          <label class="field">Caption &amp; Hashtags
+            <textarea id="tkCap" rows="3">Why builders are switching to local models faster than expected. #ia #tecnologia #signalzero</textarea>
+          </label>
+
+          <h3 style="margin-top:18px">2. MP4 Export Size &amp; API Compliance Estimator</h3>
+          <div class="grid-2">
+            <label class="field">Duration (seconds)
+              <input id="tkDur" type="number" min="5" max="180" value="38" />
+            </label>
+            <label class="field">Preset
+              <select id="tkPreset">
+                <option value="12000">1080p Cinema Master (12 Mbps)</option>
+                <option value="6000">1080p Balanced Web (6 Mbps)</option>
+                <option value="2200">Compact Cloud Stage (2.2 Mbps)</option>
+              </select>
+            </label>
+          </div>
+          <div class="card" style="background:#08080d;padding:12px;margin-top:6px">
+            <div id="tkSizeOut" class="small">Estimated MP4 size: —</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="text-align:center">Live Mobile Viewport (9:16)</h2>
+          <div class="phone-frame" aria-label="9:16 Phone Preview">
+            <div class="safe-zone-bar" title="Platform UI Overlay Zone"></div>
+            <div id="pvHook" class="phone-hook">THE HIDDEN AI SHIFT</div>
+            <div id="pvSub" class="phone-caption">Everything changed in 48 hours.</div>
+            <div class="phone-meta">
+              <strong>@signalzer0_</strong>
+              <div id="pvCap" class="muted" style="margin-top:4px;font-size:11px"></div>
+            </div>
+            <div class="phone-actions" aria-hidden="true">
+              <span>❤️</span><span>💬</span><span>🔖</span><span>↗️</span>
+            </div>
+          </div>
+          <p class="small muted" style="text-align:center;margin-top:10px">
+            Dashed cyan band highlights TikTok / Reels bottom caption UI overlay.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>3. Multi-Platform Metadata Formatter</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>🎵 TikTok (2,200 chars)</h3>
+          <pre id="outTt" class="output-box"></pre>
+          <button type="button" class="btn small" data-copy="outTt">Copy TikTok Caption</button>
+        </div>
+        <div class="card">
+          <h3>▶️ YouTube Shorts</h3>
+          <pre id="outYt" class="output-box"></pre>
+          <button type="button" class="btn small" data-copy="outYt">Copy YT Description</button>
+        </div>
+        <div class="card">
+          <h3>📸 Instagram Reels</h3>
+          <pre id="outIg" class="output-box"></pre>
+          <button type="button" class="btn small" data-copy="outIg">Copy IG Caption</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="brand">
+        <img src="./assets/app-icon.png" alt="SignalZero Icon" style="width:24px;height:24px" />
+        <span>SignalZero Studio &copy; 2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./docs.html">Documentation</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hookEl = document.getElementById('tkHook');
+    const subEl = document.getElementById('tkSub');
+    const capEl = document.getElementById('tkCap');
+    const durEl = document.getElementById('tkDur');
+    const presetEl = document.getElementById('tkPreset');
+
+    function syncToolkit() {
+      const hook = hookEl.value.trim() || 'SIGNALZERO';
+      const sub = subEl.value.trim() || 'Subtitle preview';
+      const cap = capEl.value.trim();
+      document.getElementById('pvHook').textContent = hook;
+      document.getElementById('pvSub').textContent = sub;
+      document.getElementById('pvCap').textContent = cap.slice(0, 110);
+
+      document.getElementById('outTt').textContent = `${hook}\n\n${cap}`.slice(0, 2200);
+      document.getElementById('outYt').textContent = `Title: ${hook.slice(0, 95)}\n\n${cap}\n#Shorts #IA #Tech`;
+      document.getElementById('outIg').textContent = `${cap}\n\nMore tech breakdowns on @_signalzer0_`;
+
+      const dur = Math.max(5, Math.min(600, Number(durEl.value) || 30));
+      const kbps = Number(presetEl.value) + 192;
+      const mb = ((kbps * dur) / 8192).toFixed(2);
+      const ttStatus = Number(mb) <= 64 ? '✅ TikTok FILE_UPLOAD single-chunk ready (≤ 64 MB)' : '⚡ Chunked upload (10 MB chunks)';
+      document.getElementById('tkSizeOut').innerHTML = `Estimated size: <strong>${mb} MB</strong> (${dur}s @ ${presetEl.value} kbps)<br><span class="muted">${ttStatus}</span>`;
+    }
+
+    [hookEl, subEl, capEl, durEl, presetEl].forEach((el) => el.addEventListener('input', syncToolkit));
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = document.getElementById(btn.dataset.copy).textContent;
+        await navigator.clipboard.writeText(text).catch(() => {});
+        const prev = btn.textContent;
+        btn.textContent = 'Copied ✅';
+        setTimeout(() => (btn.textContent = prev), 1400);
+      });
+    });
+    syncToolkit();
+  </script>
+</body>
+</html>

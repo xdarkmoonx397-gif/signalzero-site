@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API &amp; Documentation — SignalZero Studio</title>
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/app-icon.png" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/app-icon.png" alt="SignalZero Studio Icon" />
+        <span>SignalZero Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="./index.html">Home</a>
+        <a href="./tools.html">Creator Tools</a>
+        <a class="active" href="./docs.html">API &amp; Docs</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <span class="badge">Desktop Application Documentation</span>
+      <h1 style="margin-top:12px">TikTok OAuth &amp; Content Posting Workflow</h1>
+      <p class="lead">
+        Technical overview of how SignalZero Studio Desktop authenticates via TikTok Login Kit and publishes
+        creator-reviewed vertical videos using the Content Posting API.
+      </p>
+
+      <div class="grid-2">
+        <article class="card">
+          <h2>1. Authentication Flow (Desktop PKCE)</h2>
+          <ul class="small muted">
+            <li>Uses official <strong>TikTok Login Kit for Desktop</strong> with SHA-256 HEX PKCE and CSRF <code>state</code> validation.</li>
+            <li>Localhost loopback callback: <code>http://127.0.0.1:3456/api/oauth/tiktok/callback</code>.</li>
+            <li>Requests <code>user.info.basic</code> to display connected account identity (<code>@signalzer0_</code>) inside the studio UI.</li>
+            <li>Access &amp; refresh tokens are encrypted locally via AES-256-GCM and never shared with third parties.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>2. Content Posting API Modes</h2>
+          <ul class="small muted">
+            <li><strong>Inbox / Draft Delivery (<code>video.upload</code>):</strong> uploads the rendered MP4 to <code>/v2/post/publish/inbox/video/init/</code> so the creator finishes editing inside the TikTok mobile app.</li>
+            <li><strong>Direct Profile Post (<code>video.publish</code>):</strong> after explicit human review and approval inside the Studio UI or private owner Discord channel, calls <code>/v2/post/publish/video/init/</code> with <code>FILE_UPLOAD</code>.</li>
+            <li>Supports single-chunk uploads up to 64 MB and 10 MB chunked transfers for larger files.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2>Support, Revocation &amp; Compliance</h2>
+        <p class="small muted">
+          The account owner can revoke SignalZero Studio's OAuth permissions at any time from TikTok App &amp; Website Permissions
+          or directly inside the local Studio Security panel. No background posting occurs without explicit creator approval enabled.
+        </p>
+        <p class="small">
+          Developer Contact: <a href="mailto:xdarkmoonx397@gmail.com">xdarkmoonx397@gmail.com</a> ·
+          <a href="./privacy.html">Privacy Policy</a> ·
+          <a href="./terms.html">Terms of Service</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="brand">
+        <img src="./assets/app-icon.png" alt="SignalZero Icon" style="width:24px;height:24px" />
+        <span>SignalZero Studio &copy; 2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./tools.html">Creator Tools</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

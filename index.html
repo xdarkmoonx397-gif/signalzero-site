@@ -3,32 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SignalZero Studio — Autonomous Short-Form Media Studio</title>
-  <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0a0a0c; color: #f4f4f6; line-height: 1.6; }
-    main { max-width: 720px; margin: 4rem auto; padding: 0 1.5rem; }
-    h1 { color: #ff2a42; margin-bottom: 0.25rem; }
-    a { color: #ff4d63; }
-    .card { background: #141418; border: 1px solid #26262e; border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; }
-    nav { display: flex; gap: 1.25rem; margin-top: 1rem; }
-  </style>
+  <title>SignalZero Studio — Short-Form AI Video Creation &amp; Creator Publishing Portal</title>
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/app-icon.png" />
+  <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
-  <main>
-    <h1>SignalZero Studio</h1>
-    <p>Autonomous short-form video creation, multimodal quality inspection, and multi-platform publishing studio for <strong>@signalzeroai</strong> / <strong>@signalzer0_</strong>.</p>
-    <div class="card">
-      <h2>What SignalZero Studio Does</h2>
-      <ul>
-        <li>Transforms technology, AI, science, and gaming news into vertical 9:16 short videos with European Portuguese (PT-PT) captions.</li>
-        <li>Runs deterministic FFmpeg and multimodal visual quality checks before publishing.</li>
-        <li>Publishes creator-owned videos directly to connected social accounts (YouTube Shorts, Instagram Reels, TikTok, and X) via official OAuth 2.0 APIs.</li>
-      </ul>
-      <nav>
-        <a href="./terms.html">Terms of Service</a>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/app-icon.png" alt="SignalZero Studio Icon" />
+        <span>SignalZero Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a class="active" href="./index.html">Home</a>
+        <a href="./tools.html">Creator Tools</a>
+        <a href="./docs.html">API &amp; Docs</a>
         <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
       </nav>
     </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">Desktop Creator Suite · Official OAuth 2.0</span>
+        <h1>Produce, inspect, and publish high-retention 9:16 short videos cleanly.</h1>
+        <p class="lead">
+          SignalZero Studio combines AI clip curation, 1080×1920 neural face-tracking reframing, European Portuguese (PT-PT)
+          subtitles, and human-reviewed direct publishing across <strong>YouTube Shorts</strong>, <strong>Instagram Reels</strong>,
+          and <strong>TikTok</strong>.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./tools.html">Open Creator Toolkit</a>
+          <a class="btn" href="./docs.html">Read TikTok OAuth Docs</a>
+          <a class="btn" href="https://discord.gg/Bb5nTzQdR6" target="_blank" rel="noopener">Discord Community</a>
+        </div>
+      </div>
+
+      <div class="hero-emblem-card">
+        <img src="./assets/app-icon.png" alt="SignalZero Official Application Emblem" />
+        <h3 style="margin-top:16px">SignalZero Creator Ecosystem</h3>
+        <p class="small muted" style="margin:6px 0 12px">
+          Active channels: <strong>@signalzero_pt</strong> (YT) · <strong>@_signalzer0_</strong> (IG) · <strong>@signalzer0_</strong> (TikTok)
+        </p>
+        <a class="small" href="https://www.tiktok.com/@signalzer0_" target="_blank" rel="noopener">View @signalzer0_ on TikTok &rarr;</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>End-to-End Creator Production Architecture</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>1. Smart 9:16 Video Reframing</h3>
+          <p class="small muted">
+            Extracts high-engagement moments from source commentary using Whisper speech segmentation, neural YuNet speaker tracking,
+            and 1080×1920 12 Mbps master encoding.
+          </p>
+        </article>
+        <article class="card">
+          <h3>2. Deterministic &amp; Visual QA</h3>
+          <p class="small muted">
+            Every rendered MP4 runs through FFmpeg loudness normalization (-14 LUFS), black-frame checks, safe-zone subtitle framing,
+            and multimodal visual inspection before entering the creator approval queue.
+          </p>
+        </article>
+        <article class="card">
+          <h3>3. Creator-Reviewed Direct Publishing</h3>
+          <p class="small muted">
+            Creators inspect the final video, edit captions and hashtags, and choose inbox draft delivery (<code>video.upload</code>)
+            or direct profile publishing (<code>video.publish</code>) via TikTok <code>FILE_UPLOAD</code>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Live Web Utilities &amp; Official Integrations</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Interactive Creator Toolkit (Web App)</h3>
+          <p class="small muted">
+            No sign-in required: preview vertical 9:16 mobile safe zones, format multi-platform captions and hashtags for TikTok,
+            YouTube Shorts, and Instagram Reels, and estimate MP4 bitrates before uploading.
+          </p>
+          <a class="btn" href="./tools.html">Launch Toolkit &rarr;</a>
+        </article>
+        <article class="card">
+          <h3>Security, OAuth Scopes &amp; Support</h3>
+          <p class="small muted">
+            Desktop OAuth 2.0 PKCE authentication connects strictly to authorized creator channels. Tokens are encrypted with AES-256-GCM
+            and can be revoked at any time. Support: <a href="mailto:xdarkmoonx397@gmail.com">xdarkmoonx397@gmail.com</a>.
+          </p>
+          <a class="btn" href="./docs.html">Inspect Integration Specs &rarr;</a>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="brand">
+        <img src="./assets/app-icon.png" alt="SignalZero Icon" style="width:24px;height:24px" />
+        <span>SignalZero Studio &copy; 2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="./tools.html">Creator Tools</a>
+        <a href="./docs.html">Documentation</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="mailto:xdarkmoonx397@gmail.com">Contact Support</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
